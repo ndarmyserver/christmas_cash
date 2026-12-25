@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d9f0d7">
+  <title>Christmas Cash</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="site-header">
+      <p class="eyebrow">A little holiday luck</p>
+      <h1>Christmas <span>Cash</span></h1>
+    </header>
+
+    <section id="setup-view" class="setup-view" aria-labelledby="setup-title">
+      <div class="intro-card">
+        <h2 id="setup-title">Set up your game</h2>
+        <p>Choose the prizes and players, then take turns picking a number.</p>
+      </div>
+
+      <div class="settings-grid">
+        <section class="panel" aria-labelledby="prizes-title">
+          <div class="panel-heading">
+            <div><p class="section-kicker">The surprises</p><h2 id="prizes-title">Cash amounts</h2></div>
+            <span class="pill">100 cards</span>
+          </div>
+          <p class="field-hint">Set how many of each amount go in the game. Every other number gets $1.</p>
+          <div id="prize-list" class="prize-list"></div>
+          <button id="add-prize" class="text-button" type="button">＋ Add an amount</button>
+          <p id="prize-error" class="error-message" role="alert" hidden></p>
+        </section>
+
+        <section class="panel" aria-labelledby="players-title">
+          <div class="panel-heading">
+            <div><p class="section-kicker">Who's playing?</p><h2 id="players-title">Players (0)</h2></div>
+          </div>
+          <p class="field-hint">Players pick in this order. More than one player can choose the same number.</p>
+          <ol id="player-list" class="player-list"></ol>
+          <button id="add-player" class="text-button" type="button">＋ Add a player</button>
+        </section>
+      </div>
+      <section class="panel expected-panel" aria-labelledby="expected-title">
+        <div class="panel-heading">
+          <div><p class="section-kicker">The numbers behind the game</p><h2 id="expected-title">Expected payouts</h2></div>
+          <span class="pill">Fair value · no house edge</span>
+        </div>
+        <div class="expected-metrics">
+          <article class="expected-metric"><p>Fair offer per player</p><strong id="fair-offer">$4.10</strong><span>Average value of one random card</span></article>
+          <article class="expected-metric"><p>Bank expected payout</p><strong id="bank-expected">$61.50</strong><span id="bank-player-count">Across 15 players</span></article>
+          <article class="expected-metric"><p>Total prize pool</p><strong id="prize-pool">$410</strong><span>Value assigned across all 100 cards</span></article>
+        </div>
+        <p id="expected-note" class="expected-note">The fair offer is the average value of one card. The bank expected payout is that amount multiplied by the number of players.</p>
+      </section>
+      <div class="setup-actions"><p>Prize amounts are shuffled across the cards when the game begins.</p><button id="begin-picks" class="primary-button" type="button">Start picking <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section id="pick-view" class="game-view" aria-labelledby="pick-title" hidden>
+      <div class="game-topline"><button id="back-to-settings" class="quiet-button" type="button">← Settings</button><span class="phase-label">Number picking</span></div>
+      <div class="game-intro"><p class="section-kicker">Your turn</p><h2 id="pick-title"></h2><p>Choose any number. A number can be picked by more than one player.</p></div>
+      <div id="pick-progress" class="pick-progress" aria-label="Player pick progress"></div>
+      <div id="pick-board" class="card-grid" aria-label="Choose a number"></div>
+      <div class="center-actions"><button id="deal-prizes" class="primary-button" type="button" disabled>All picks in — start the game <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section id="board-view" class="game-view" aria-labelledby="board-title" hidden>
+      <div class="game-topline"><span class="phase-label">The big reveal</span><button id="new-game" class="quiet-button" type="button">↻ New game</button></div>
+      <div class="game-intro board-heading"><div><p class="section-kicker">Good luck, everyone</p><h2 id="board-title">Pick a card to reveal</h2></div><p id="board-instruction">Click a card to flip the next run of numbers, then click the next player-picked card.</p></div>
+      <div id="game-board" class="card-grid reveal-grid" aria-label="Game cards"></div>
+      <section class="amounts-panel" aria-labelledby="amounts-title"><div class="amounts-heading"><div><p class="section-kicker">Still in play</p><h2 id="amounts-title">Remaining amounts</h2></div><span id="remaining-count" class="pill"></span></div><div id="amounts-list" class="amounts-list"></div></section>
+      <div id="finish-banner" class="finish-banner" hidden><span aria-hidden="true">🎄</span><div><strong>That’s the last reveal!</strong><p>Thanks for playing Christmas Cash.</p></div><button id="new-game-finish" class="secondary-button" type="button">Play again</button></div>
+    </section>
+  </main>
+
+  <div id="reveal-modal" class="modal-backdrop" hidden>
+    <section class="reveal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close" hidden>×</button>
+      <p class="section-kicker">A Christmas Cash pick</p>
+      <h2 id="modal-title"></h2>
+      <p id="modal-description" class="modal-number"></p>
+      <p id="expected-payout" class="expected-payout"></p>
+      <div id="modal-result" class="modal-result" hidden></div>
+      <button id="reveal-button" class="primary-button modal-reveal-button" type="button">Reveal the amount <span aria-hidden="true">✨</span></button>
+    </section>
+  </div>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+</body>
+</html>
